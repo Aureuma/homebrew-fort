@@ -1,26 +1,25 @@
 class Fort < Formula
   desc "Policy and authentication API for Vault secret operations"
   homepage "https://github.com/Aureuma/fort"
-  version "1.7.0"
   license "AGPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Aureuma/fort/releases/download/v1.7.0/fort_1.7.0_darwin_arm64.tar.gz"
-      sha256 "32dc3ccbd272e93d4c95b53d8941e38b8a2b6e489bbdaaecbb50cc361e3cbe3c"
+      url "https://github.com/Aureuma/fort/releases/download/v1.8.0/fort_1.8.0_darwin_arm64.tar.gz"
+      sha256 "e8067e76085b68a3588b6a9e1a973f951f2e0b4f49a312d9eb8fb829d711eeaf"
     else
-      url "https://github.com/Aureuma/fort/releases/download/v1.7.0/fort_1.7.0_darwin_amd64.tar.gz"
-      sha256 "371efdc472ee05481a327d27528c216b6595e22e2e0245275113e6b1e4fec842"
+      url "https://github.com/Aureuma/fort/releases/download/v1.8.0/fort_1.8.0_darwin_amd64.tar.gz"
+      sha256 "ea67d1dbdc1657f5d28db3ebb7cd6c675f39e87167dba34e6395ece71b399cc0"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Aureuma/fort/releases/download/v1.7.0/fort_1.7.0_linux_arm64.tar.gz"
-      sha256 "cf22ca6132e8a3cd3aff6fa9fe7448290cad901b6af8487001a86529b9b375de"
+      url "https://github.com/Aureuma/fort/releases/download/v1.8.0/fort_1.8.0_linux_arm64.tar.gz"
+      sha256 "5caad5caaf0a3e2a3ae27b5b3b7a80e93439799806ab9504a8e31baca2845166"
     elsif Hardware::CPU.intel?
-      url "https://github.com/Aureuma/fort/releases/download/v1.7.0/fort_1.7.0_linux_amd64.tar.gz"
-      sha256 "ac96b168587affefde823f07ec1d2983e44c17bf03c1420c917dd45d580e4d75"
+      url "https://github.com/Aureuma/fort/releases/download/v1.8.0/fort_1.8.0_linux_amd64.tar.gz"
+      sha256 "5c02de416aab083326e79236479a3ff06fcf1c92905ab555b2141ffbba1f0eb0"
     end
   end
 
@@ -32,10 +31,10 @@ class Fort < Formula
     ["fort", "fortd", "fort-agent"].each do |name|
       binary = Dir["#{stage}/fort_*/#{name}"].first
       binary = (stage/name).to_s if binary.nil? && (stage/name).exist?
-      raise "#{name} binary not found in release archive" if binary.nil? || binary.empty?
+      raise "#{name} binary not found in release archive" if binary.blank?
 
       bin.install binary => name
-      chmod 0o755, bin/name
+      chmod 0755, bin/name
     end
   end
 
