@@ -43,11 +43,23 @@ The last line must show the new version. If a host does not have the tap, instal
 
 ## 3. If the new version breaks something
 
-Go back to the last good version on the broken host:
+Go back to the last good version on the broken host. In the commands
+below, `<brew>` is the full brew path for that host from section 2 —
+ssh has no `brew` on PATH:
 
 ```bash
-brew uninstall fort
-brew install https://raw.githubusercontent.com/Aureuma/homebrew-fort/<last-good-commit>/Formula/fort.rb
+<brew> uninstall fort
+<brew> install https://raw.githubusercontent.com/Aureuma/homebrew-fort/<last-good-commit>/Formula/fort.rb
+```
+
+Installing the formula by raw URL installs it untapped: the host stops
+tracking the tap, so later `brew upgrade` will not pick up newer tap
+releases. Once a fixed version is available, put the host back on the
+tap before upgrading:
+
+```bash
+<brew> uninstall fort
+<brew> install aureuma/fort/fort
 ```
 
 Then report what broke before rolling forward again.
