@@ -25,18 +25,20 @@ Note: the `VERSION` file at the repo root is the tap's own version line, not the
 
 ## 2. Update fort on all SSH hosts
 
-On each host that runs fort (SVPS, VVPS, LVPS, OVPS — check the current list with the owner if unsure):
+On each host that runs fort (SVPS, VVPS, LVPS, OVPS — check the current list with the owner if unsure), use the full brew path for that host (`/home/linuxbrew/.linuxbrew/bin/brew` on VVPS, OVPS and LVPS, `/opt/homebrew/bin/brew` on the Mac), since ssh commands have no brew on `PATH`:
 
 ```bash
-brew update
-brew upgrade aureuma/fort/fort
+/home/linuxbrew/.linuxbrew/bin/brew update
+/home/linuxbrew/.linuxbrew/bin/brew upgrade aureuma/fort/fort
 fort version
 ```
 
-The last line must show the new version. If a host does not have the tap, install first:
+(The Mac uses `/opt/homebrew/bin/brew` in place of the Linuxbrew path above.)
+
+The last line must show the new version. If a host does not have the tap, install first with the same full brew path:
 
 ```bash
-brew install aureuma/fort/fort
+/home/linuxbrew/.linuxbrew/bin/brew install aureuma/fort/fort
 ```
 
 ## 3. If the new version breaks something
