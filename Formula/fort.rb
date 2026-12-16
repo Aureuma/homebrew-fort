@@ -5,21 +5,21 @@ class Fort < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Aureuma/fort/releases/download/v1.11.0/fort_1.11.0_darwin_arm64.tar.gz"
-      sha256 "717b53f2a8cf56ad5bf47dbaf80101651d202e758dfdbd9250bb30da724d0edf"
+      url "https://github.com/Aureuma/fort/releases/download/v1.12.0/fort_1.12.0_darwin_arm64.tar.gz"
+      sha256 "126c76db9b7457940addaef50134064c7822c8eb949c690ea1d06f67f5f52714"
     else
-      url "https://github.com/Aureuma/fort/releases/download/v1.11.0/fort_1.11.0_darwin_amd64.tar.gz"
-      sha256 "ea6a1b3976c9d565ef1e4daba9490fcfa1b380a181dd9a8b62101e3af58747b3"
+      url "https://github.com/Aureuma/fort/releases/download/v1.12.0/fort_1.12.0_darwin_amd64.tar.gz"
+      sha256 "2184db42e50fe3be3c4ea9a8efd4475646ce82bb77d36a19a7a4acb84ca210b2"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Aureuma/fort/releases/download/v1.11.0/fort_1.11.0_linux_arm64.tar.gz"
-      sha256 "e8c81527c572d56af388c90d1712f891fdefb289f6531deae0775183652e2246"
+      url "https://github.com/Aureuma/fort/releases/download/v1.12.0/fort_1.12.0_linux_arm64.tar.gz"
+      sha256 "822651436493963edadfdbb730357178395ec9bbdd93e560ae32a42bcb11143b"
     elsif Hardware::CPU.intel?
-      url "https://github.com/Aureuma/fort/releases/download/v1.11.0/fort_1.11.0_linux_amd64.tar.gz"
-      sha256 "08f13df9e0a206493d1e6222c67a7635a1a7f546b75b96f70d99466b8b91559b"
+      url "https://github.com/Aureuma/fort/releases/download/v1.12.0/fort_1.12.0_linux_amd64.tar.gz"
+      sha256 "6a5555fb7322ea5af4314cb8fca6a9ffa3bc75526feac2f83536813029068457"
     end
   end
 
